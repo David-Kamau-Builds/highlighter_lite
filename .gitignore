@@ -1,0 +1,6 @@
+node_modules/
+dist/
+out/
+*.vsix
+.vscode/highlights.json
+create-icon.ps1

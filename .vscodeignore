@@ -1,0 +1,10 @@
+src/**
+out/**
+node_modules/**
+.vscode/**
+esbuild.js
+tsconfig.json
+prompt.md
+**/*.map
+**/*.ts
+!dist/**

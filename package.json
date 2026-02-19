@@ -1,0 +1,348 @@
+{
+  "name": "highlighter-lite",
+  "displayName": "Highlighter Lite",
+  "description": "Lightweight persistent code highlighting with notes",
+  "version": "0.2.0",
+  "publisher": "david",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/David-Kamau-Builds/highlighter_lite"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "highlight",
+    "annotation",
+    "notes",
+    "code review",
+    "marker"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "highlighter.highlight",
+        "title": "Highlight Selection",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.highlightWord",
+        "title": "Highlight Word at Cursor",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.addNote",
+        "title": "Add/Edit Note",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.changeColor",
+        "title": "Change Highlight Color",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.removeHighlight",
+        "title": "Remove Highlight",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.nextHighlight",
+        "title": "Next Highlight",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.prevHighlight",
+        "title": "Previous Highlight",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.toggleVisibility",
+        "title": "Toggle Visibility",
+        "category": "Highlighter",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "highlighter.clearAll",
+        "title": "Clear All Highlights",
+        "category": "Highlighter",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "highlighter.search",
+        "title": "Search Highlights",
+        "category": "Highlighter",
+        "icon": "$(search)"
+      },
+      {
+        "command": "highlighter.exportMarkdown",
+        "title": "Export to Markdown",
+        "category": "Highlighter",
+        "icon": "$(export)"
+      },
+      {
+        "command": "highlighter.showStats",
+        "title": "Show Stats",
+        "category": "Highlighter",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "highlighter.importFromComments",
+        "title": "Import from Comments (TODO/FIXME)",
+        "category": "Highlighter",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "highlighter.sortByFile",
+        "title": "Sort by File",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.sortByColor",
+        "title": "Sort by Color",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.sortByDate",
+        "title": "Sort by Date (Newest)",
+        "category": "Highlighter"
+      },
+      {
+        "command": "highlighter.refresh",
+        "title": "Refresh",
+        "category": "Highlighter",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "highlighter.removeHighlightFromTree",
+        "title": "Remove Highlight",
+        "category": "Highlighter",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "highlighter.editNoteFromTree",
+        "title": "Edit Note",
+        "category": "Highlighter",
+        "icon": "$(edit)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "highlighter.highlight",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.highlightWord",
+        "key": "ctrl+alt+w",
+        "mac": "cmd+alt+w",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.addNote",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.changeColor",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.removeHighlight",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.nextHighlight",
+        "key": "ctrl+alt+]",
+        "mac": "cmd+alt+]",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.prevHighlight",
+        "key": "ctrl+alt+[",
+        "mac": "cmd+alt+[",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlighter.search",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "highlighter-container",
+          "title": "Highlighter",
+          "icon": "resources/highlighter-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "highlighter-container": [
+        {
+          "id": "highlighter.sidebar",
+          "name": "Highlights",
+          "when": "true"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "highlighter.highlight",
+          "when": "editorTextFocus",
+          "group": "highlighter@1"
+        },
+        {
+          "command": "highlighter.highlightWord",
+          "when": "editorTextFocus",
+          "group": "highlighter@2"
+        },
+        {
+          "command": "highlighter.addNote",
+          "when": "editorTextFocus",
+          "group": "highlighter@3"
+        },
+        {
+          "command": "highlighter.changeColor",
+          "when": "editorTextFocus",
+          "group": "highlighter@4"
+        },
+        {
+          "command": "highlighter.removeHighlight",
+          "when": "editorTextFocus",
+          "group": "highlighter@5"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "highlighter.search",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@1"
+        },
+        {
+          "command": "highlighter.refresh",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@2"
+        },
+        {
+          "command": "highlighter.toggleVisibility",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@3"
+        },
+        {
+          "command": "highlighter.exportMarkdown",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@4"
+        },
+        {
+          "command": "highlighter.showStats",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@5"
+        },
+        {
+          "command": "highlighter.importFromComments",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@6"
+        },
+        {
+          "command": "highlighter.clearAll",
+          "when": "view == highlighter.sidebar",
+          "group": "navigation@7"
+        },
+        {
+          "command": "highlighter.sortByFile",
+          "when": "view == highlighter.sidebar",
+          "group": "sort@1"
+        },
+        {
+          "command": "highlighter.sortByColor",
+          "when": "view == highlighter.sidebar",
+          "group": "sort@2"
+        },
+        {
+          "command": "highlighter.sortByDate",
+          "when": "view == highlighter.sidebar",
+          "group": "sort@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "highlighter.editNoteFromTree",
+          "when": "view == highlighter.sidebar && viewItem == highlight",
+          "group": "inline"
+        },
+        {
+          "command": "highlighter.removeHighlightFromTree",
+          "when": "view == highlighter.sidebar && viewItem == highlight",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Highlighter Lite",
+      "properties": {
+        "highlighter.opacity": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0.05,
+          "maximum": 1,
+          "description": "Background opacity for highlights (0.05–1.0)"
+        },
+        "highlighter.showGutter": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show colored dots in the gutter for highlights"
+        },
+        "highlighter.showInlineNotes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show note text as faded ghost text after the highlighted code"
+        },
+        "highlighter.maxHighlights": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 10,
+          "maximum": 5000,
+          "description": "Maximum number of highlights per workspace"
+        },
+        "highlighter.branchAware": {
+          "type": "boolean",
+          "default": false,
+          "description": "Store highlights per git branch (e.g. highlights.main.json). Requires git."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/uuid": "^10.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "uuid": "^13.0.0"
+  }
+}

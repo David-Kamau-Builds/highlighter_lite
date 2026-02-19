@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+
+    <!-- ── Capital H letter shape ── -->
+    <clipPath id="H-shape">
+      <path d="M 6,6 L 26,6 L 26,38 L 74,38 L 74,6 L 94,6
+               L 94,94 L 74,94 L 74,62 L 26,62 L 26,94 L 6,94 Z"/>
+    </clipPath>
+
+    <!-- ── Diagonal rainbow (top-left red → bottom-right purple, hard colour stops) ── -->
+    <linearGradient id="diag-rainbow" x1="0" y1="0" x2="100" y2="100"
+                    gradientUnits="userSpaceOnUse">
+      <stop offset="0.000" stop-color="#FF4444"/>
+      <stop offset="0.167" stop-color="#FF4444"/>
+      <stop offset="0.167" stop-color="#FF8C42"/>
+      <stop offset="0.333" stop-color="#FF8C42"/>
+      <stop offset="0.333" stop-color="#FFD553"/>
+      <stop offset="0.500" stop-color="#FFD553"/>
+      <stop offset="0.500" stop-color="#2ECC71"/>
+      <stop offset="0.667" stop-color="#2ECC71"/>
+      <stop offset="0.667" stop-color="#3498DB"/>
+      <stop offset="0.833" stop-color="#3498DB"/>
+      <stop offset="0.833" stop-color="#9B59B6"/>
+      <stop offset="1.000" stop-color="#9B59B6"/>
+    </linearGradient>
+
+    <!-- ── Soft glow for the crossbar ── -->
+    <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+
+  <!-- ① Diagonal rainbow fill clipped to H -->
+  <g clip-path="url(#H-shape)">
+    <rect x="0" y="0" width="100" height="100" fill="url(#diag-rainbow)"/>
+  </g>
+
+  <!-- ② Left-edge sheen on each stem (3-D lift) -->
+  <g clip-path="url(#H-shape)" opacity="0.18">
+    <rect x="6"  y="6"  width="6" height="88" fill="white"/>
+    <rect x="74" y="6"  width="5" height="88" fill="white"/>
+  </g>
+
+  <!-- ③ Crossbar "just-highlighted" glow — warm yellow wash with glowing edge -->
+  <rect x="22" y="35" width="56" height="30" rx="3"
+        fill="rgba(255,230,40,0.22)" filter="url(#glow)"/>
+
+  <!-- ④ Top highlight stripe on crossbar (looks like the marker's chisel edge) -->
+  <g clip-path="url(#H-shape)">
+    <rect x="26" y="38" width="48" height="4" fill="rgba(255,255,255,0.22)"/>
+  </g>
+
+  <!-- ⑤ Crisp outline — rounds the corners at small sizes -->
+  <path d="M 6,6 L 26,6 L 26,38 L 74,38 L 74,6 L 94,6
+           L 94,94 L 74,94 L 74,62 L 26,62 L 26,94 L 6,94 Z"
+        fill="none"
+        stroke="rgba(0,0,0,0.20)"
+        stroke-width="1.5"
+        stroke-linejoin="round"/>
+
+</svg>
