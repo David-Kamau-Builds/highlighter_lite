@@ -196,6 +196,7 @@
         {
           "id": "highlighter.sidebar",
           "name": "Highlights",
+          "icon": "resources/highlighter-icon.svg",
           "when": "true"
         }
       ]
